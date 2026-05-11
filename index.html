@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael - Photography Portfolio</title>
+    <meta name="description" content="Professional photography portfolio showcasing portraits, landscapes, and events by Michael.">
+    <!-- 
+        ============================================
+        EASY CUSTOMIZATION GUIDE
+        ============================================
+        1. PROFILE PICTURE (Hero & About sections):
+           - Replace "images/profile/profile-placeholder.jpg" with your image
+           - Upload your photo to: images/profile/ folder
+           - Image should be 300x300px or larger
+        
+        2. GALLERY PHOTOS:
+           - See "GALLERY IMAGES" section below (around line 65)
+           - Add your photos to: images/gallery/ folder
+           - Update the gallery data in js/gallery.js file
+        
+        3. PROJECTS SECTION:
+           - See "PROJECTS SECTION" below to add project cards
+        
+        4. ABOUT ME TEXT:
+           - Find "About Me" section (around line 90)
+           - Update your bio and stats
+        
+        ============================================
+    -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <a href="#home">
+                    <span class="logo-icon">📷</span>
+                    <span class="logo-text">MICHAEL'S Photography</span>
+                </a>
+            </div>
+            
+            <div class="navbar-menu" id="navbarMenu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="navbar-controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <img src="images/profile/profile-placeholder.jpg" alt="Profile" class="hero-profile-image" loading="lazy">
+            <h1 class="hero-title">Michael's Photography</h1>
+            <p class="hero-subtitle">Capturing Moments, Creating Memories</p>
+            <a href="#gallery" class="cta-button">Explore My Work</a>
+        </div>
+        <div class="hero-background"></div>
+    </section>
+
+    <!-- Gallery Section with Filtering -->
+    <section class="gallery-section" id="gallery">
+        <div class="gallery-container">
+            <h2 class="section-title">My Work</h2>
+            
+            <!-- Filter Categories -->
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="portraits">Portraits</button>
+                <button class="filter-btn" data-filter="landscapes">Landscapes</button>
+                <button class="filter-btn" data-filter="events">Events</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Image Preloader -->
+                <div class="image-preloader" id="imagePreloader">
+                    <div class="loader"></div>
+                    <p>Loading gallery...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+            <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#10094;</button>
+            <img class="lightbox-image" id="lightboxImage" src="" alt="">
+            <button class="lightbox-next" id="lightboxNext" aria-label="Next image">&#10095;</button>
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+        <div class="lightbox-overlay" id="lightboxOverlay"></div>
+    </div>
+
+    <!-- ============================================
+         PROJECTS SECTION - Add your portfolio projects here
+         Edit project cards below or add more
+         ============================================ -->
+    <section class="projects-section" id="projects">
+        <div class="projects-container">
+            <h2 class="section-title">Featured Projects</h2>
+            
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/gallery/portrait-1-placeholder.jpg" alt="Wedding Photography Project" loading="lazy">
+                        <div class="project-overlay">
+                            <h4>Wedding Photography</h4>
+                            <p>Capturing love stories</p>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Wedding Photography</h3>
+                        <p>Beautiful wedding day moments and candid shots</p>
+                        <span class="project-category">Weddings</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/gallery/landscape-1-placeholder.jpg" alt="Nature & Landscapes Project" loading="lazy">
+                        <div class="project-overlay">
+                            <h4>Nature & Landscapes</h4>
+                            <p>Exploring the world's beauty</p>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Nature & Landscapes</h3>
+                        <p>Stunning landscape photography from around the world</p>
+                        <span class="project-category">Landscapes</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/gallery/event-1-placeholder.jpg" alt="Corporate Events Project" loading="lazy">
+                        <div class="project-overlay">
+                            <h4>Corporate Events</h4>
+                            <p>Professional event coverage</p>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Corporate Events</h3>
+                        <p>Professional photography for conferences and corporate events</p>
+                        <span class="project-category">Events</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 - Add your own project -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/gallery/portrait-2-placeholder.jpg" alt="Portrait Sessions Project" loading="lazy">
+                        <div class="project-overlay">
+                            <h4>Portrait Sessions</h4>
+                            <p>Professional headshots & portraits</p>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Portrait Sessions</h3>
+                        <p>Professional portraits and headshots for individuals and businesses</p>
+                        <span class="project-category">Portraits</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-wrapper">
+                    <div class="about-image">
+                        <img src="images/profile/profile-placeholder.jpg" alt="Profile picture" loading="lazy">
+                    </div>
+                    <div class="about-text">
+                        <h3>Hello, I'm Michael, you can call me Kel!</h3>
+                        <p>
+                            I'm a professional photographer based in Arkansas with over 2 years of experience capturing 
+                            the world through my lens. My passion is telling stories through photography, whether it's the 
+                            candid moments of a wedding day, the raw beauty of nature, or the personality of a subject 
+                            in a portrait session.
+                        </p>
+                        <p>
+                            My work focuses on creating authentic, emotional connections with every image. I believe that 
+                            the best photographs are those that resonate with the viewer long after they've seen them. 
+                            I specialize in portraits, landscapes, and event photography.
+                        </p>
+                        <div class="about-stats">
+                            <div class="stat">
+                                <h4>500+</h4>
+                                <p>Projects Completed</p>
+                            </div>
+                            <div class="stat">
+                                <h4>1000+</h4>
+                                <p>Happy Clients</p>
+                            </div>
+                            <div class="stat">
+                                <h4>10+</h4>
+                                <p>Years Experience</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="contact-subtitle">Let's work together to create something beautiful</p>
+            
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="contactName">Name</label>
+                    <input 
+                        type="text" 
+                        id="contactName" 
+                        name="name" 
+                        placeholder="Your full name"
+                        required
+                        aria-required="true"
+                    >
+                    <span class="error-message" id="nameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactEmail">Email</label>
+                    <input 
+                        type="email" 
+                        id="contactEmail" 
+                        name="email" 
+                        placeholder="your@email.com"
+                        required
+                        aria-required="true"
+                    >
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactMessage">Message</label>
+                    <textarea 
+                        id="contactMessage" 
+                        name="message" 
+                        placeholder="Tell me about your project..."
+                        rows="5"
+                        required
+                        aria-required="true"
+                    ></textarea>
+                    <span class="error-message" id="messageError"></span>
+                </div>
+
+                <button type="submit" class="submit-button">Send Message</button>
+                <div class="form-message" id="formMessage"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2024 Alex Morgan Photography. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram">Instagram</a>
+                <a href="#" aria-label="Twitter">Twitter</a>
+                <a href="#" aria-label="LinkedIn">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
