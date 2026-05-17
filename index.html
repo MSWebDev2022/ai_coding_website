@@ -79,6 +79,44 @@
         <div class="gallery-container">
             <h2 class="section-title">My Work</h2>
             
+            <!-- Upload Photos Section -->
+            <div class="upload-section">
+                <button class="upload-toggle-btn" id="uploadToggleBtn">
+                    <span class="upload-icon">📤</span> Upload Photos
+                </button>
+                <div class="upload-form-container" id="uploadFormContainer" style="display: none;">
+                    <div class="upload-form">
+                        <h3>Add Your Photos</h3>
+                        <input 
+                            type="file" 
+                            id="photoInput" 
+                            accept="image/*" 
+                            multiple
+                            aria-label="Upload photos"
+                        >
+                        <div class="form-group">
+                            <label for="photoCategory">Category</label>
+                            <select id="photoCategory" aria-label="Select category">
+                                <option value="portraits">Portraits</option>
+                                <option value="landscapes">Landscapes</option>
+                                <option value="events">Events</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="photoTitle">Photo Title</label>
+                            <input 
+                                type="text" 
+                                id="photoTitle" 
+                                placeholder="e.g., Summer Sunset"
+                                aria-label="Photo title"
+                            >
+                        </div>
+                        <button type="button" class="upload-btn" id="uploadBtn">Upload Photo</button>
+                        <button type="button" class="cancel-btn" id="uploadCancelBtn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            
             <!-- Filter Categories -->
             <div class="filter-container">
                 <button class="filter-btn active" data-filter="all">All</button>
@@ -294,6 +332,7 @@
 
     <!-- Scripts -->
     <script src="js/theme.js"></script>
+    <script src="js/upload-manager.js"></script>
     <script src="js/gallery.js"></script>
     <script src="js/script.js"></script>
 </body>

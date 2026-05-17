@@ -35,7 +35,7 @@ class Gallery {
      */
     loadGalleryImages() {
         // Sample gallery data with categories
-        this.images = [
+        const defaultImages = [
             {
                 id: 1,
                 category: 'portraits',
@@ -101,6 +101,17 @@ class Gallery {
             }
         ];
 
+        // Load uploaded images if available
+        let uploadedImages = [];
+        if (window.uploadManager) {
+            uploadedImages = window.uploadManager.getUploadedImages().map((img, idx) => ({
+                ...img,
+                id: `uploaded-${img.id || idx}`
+            }));
+        }
+
+        // Combine default and uploaded images (uploaded first)
+        this.images = [...uploadedImages, ...defaultImages];
         this.filteredImages = [...this.images];
     }
 
@@ -359,9 +370,9 @@ class PlaceholderImageGenerator {
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
         new PlaceholderImageGenerator();
-        new Gallery();
+        window.galleryInstance = new Gallery();
     });
 } else {
     new PlaceholderImageGenerator();
-    new Gallery();
+    window.galleryInstance = new Gallery();
 }
