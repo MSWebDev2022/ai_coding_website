@@ -39,63 +39,63 @@ class Gallery {
             {
                 id: 1,
                 category: 'portraits',
-                src: 'images/gallery/portrait-1-placeholder.jpg',
+                src: 'images/placeholder.svg',
                 alt: 'Professional Portrait',
                 title: 'Professional Portrait - Studio Session'
             },
             {
                 id: 2,
                 category: 'landscapes',
-                src: 'images/gallery/landscape-1-placeholder.jpg',
+                src: 'images/placeholder.svg',
                 alt: 'Mountain Landscape',
                 title: 'Mountain Peak at Sunrise'
             },
             {
                 id: 3,
                 category: 'events',
-                src: 'images/gallery/event-1-placeholder.jpg',
+                src: 'images/placeholder.svg',
                 alt: 'Wedding Reception',
                 title: 'Wedding Day Celebration'
             },
             {
                 id: 4,
                 category: 'portraits',
-                src: 'images/gallery/portrait-2-placeholder.jpg',
+                src: 'images/placeholder.svg',
                 alt: 'Headshot Portrait',
                 title: 'Corporate Headshot'
             },
             {
                 id: 5,
                 category: 'landscapes',
-                src: 'images/gallery/landscape-2-placeholder.jpg',
+                src: 'images/placeholder.svg',
                 alt: 'Forest Path',
                 title: 'Morning Forest Walk'
             },
             {
                 id: 6,
                 category: 'events',
-                src: 'images/gallery/event-2-placeholder.jpg',
+                src: 'images/placeholder.svg',
                 alt: 'Corporate Event',
                 title: 'Company Annual Gala'
             },
             {
                 id: 7,
                 category: 'portraits',
-                src: 'images/gallery/portrait-3-placeholder.jpg',
+                src: 'images/placeholder.svg',
                 alt: 'Family Portrait',
                 title: 'Family Portrait Session'
             },
             {
                 id: 8,
                 category: 'landscapes',
-                src: 'images/gallery/landscape-3-placeholder.jpg',
+                src: 'images/placeholder.svg',
                 alt: 'Ocean Sunset',
                 title: 'Golden Hour at the Beach'
             },
             {
                 id: 9,
                 category: 'events',
-                src: 'images/gallery/event-3-placeholder.jpg',
+                src: 'images/placeholder.svg',
                 alt: 'Birthday Party',
                 title: 'Milestone Birthday Celebration'
             }
@@ -104,13 +104,14 @@ class Gallery {
         // Load uploaded images if available
         let uploadedImages = [];
         if (window.uploadManager) {
-            uploadedImages = window.uploadManager.getUploadedImages().map((img, idx) => ({
+            uploadedImages = window.uploadManager.getUploadedImages().map((img) => ({
                 ...img,
-                id: `uploaded-${img.id || idx}`
+                isUploaded: true,
+                sourceId: img.id
             }));
         }
 
-        // Combine default and uploaded images (uploaded first)
+        // Combine uploaded and default images (uploaded first)
         this.images = [...uploadedImages, ...defaultImages];
         this.filteredImages = [...this.images];
     }
@@ -183,12 +184,28 @@ class Gallery {
                     loading="lazy"
                     data-index="${index}"
                 >
-                <div class="gallery-overlay">📷</div>
+                <div class="gallery-overlay">
+                    <div class="gallery-overlay-inner">
+                        <span class="gallery-icon">📷</span>
+                        <span class="gallery-label">${image.title}</span>
+                    </div>
+                    ${image.isUploaded ? '<button class="delete-button" aria-label="Delete uploaded photo">×</button>' : ''}
+                </div>
             `;
 
             // Add click event to open lightbox
             item.addEventListener('click', () => this.openLightbox(index));
             this.galleryGrid.appendChild(item);
+
+            if (image.isUploaded) {
+                const deleteButton = item.querySelector('.delete-button');
+                if (deleteButton) {
+                    deleteButton.addEventListener('click', async (e) => {
+                        e.stopPropagation();
+                        await this.deleteUploadedImage(image.sourceId);
+                    });
+                }
+            }
         });
 
         // Add fade in animation
@@ -200,6 +217,18 @@ class Gallery {
                 }, i * 50);
             });
         }
+    }
+
+    /**
+     * Delete an uploaded image and refresh gallery
+     * @param {number} imageId - Stored image id
+     */
+    async deleteUploadedImage(imageId) {
+        if (!window.uploadManager) return;
+
+        await window.uploadManager.deleteImage(imageId);
+        this.loadGalleryImages();
+        this.renderGallery(true);
     }
 
     /**

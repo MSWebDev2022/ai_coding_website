@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Michael - Photography Portfolio</title>
     <meta name="description" content="Professional photography portfolio showcasing portraits, landscapes, and events by Michael.">
+    <meta name="theme-color" content="#111111">
     <!-- 
         ============================================
         EASY CUSTOMIZATION GUIDE
@@ -66,7 +67,7 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-content">
-            <img src="images/profile/profile-placeholder.jpg" alt="Profile" class="hero-profile-image" loading="lazy">
+            <img src="images/placeholder.svg" alt="Profile" class="hero-profile-image" loading="lazy">
             <h1 class="hero-title">Michael's Photography</h1>
             <p class="hero-subtitle">Capturing Moments, Creating Memories</p>
             <a href="#gallery" class="cta-button">Explore My Work</a>
@@ -87,13 +88,19 @@
                 <div class="upload-form-container" id="uploadFormContainer" style="display: none;">
                     <div class="upload-form">
                         <h3>Add Your Photos</h3>
+                        <p class="upload-hint">Supported formats: JPG, PNG, WebP. Drag & drop files or use the button below to preview before uploading.</p>
+                        <div class="upload-drop-zone" id="uploadDropZone" tabindex="0" role="button" aria-label="Drop photos here or click to browse">
+                            <p>Drag & drop photos here or click to browse</p>
+                            <span>Drop up to 10 photos at once.</span>
+                        </div>
                         <input 
                             type="file" 
                             id="photoInput" 
-                            accept="image/*" 
+                            accept="image/png,image/jpeg,image/webp" 
                             multiple
                             aria-label="Upload photos"
                         >
+                        <div class="upload-preview" id="uploadPreview" aria-live="polite"></div>
                         <div class="form-group">
                             <label for="photoCategory">Category</label>
                             <select id="photoCategory" aria-label="Select category">
@@ -160,7 +167,7 @@
                 <!-- Project 1 -->
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="images/gallery/portrait-1-placeholder.jpg" alt="Wedding Photography Project" loading="lazy">
+                        <img src="images/placeholder.svg" alt="Wedding Photography Project" loading="lazy">
                         <div class="project-overlay">
                             <h4>Wedding Photography</h4>
                             <p>Capturing love stories</p>
@@ -176,7 +183,7 @@
                 <!-- Project 2 -->
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="images/gallery/landscape-1-placeholder.jpg" alt="Nature & Landscapes Project" loading="lazy">
+                        <img src="images/placeholder.svg" alt="Nature & Landscapes Project" loading="lazy">
                         <div class="project-overlay">
                             <h4>Nature & Landscapes</h4>
                             <p>Exploring the world's beauty</p>
@@ -192,7 +199,7 @@
                 <!-- Project 3 -->
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="images/gallery/event-1-placeholder.jpg" alt="Corporate Events Project" loading="lazy">
+                        <img src="images/placeholder.svg" alt="Corporate Events Project" loading="lazy">
                         <div class="project-overlay">
                             <h4>Corporate Events</h4>
                             <p>Professional event coverage</p>
@@ -208,7 +215,7 @@
                 <!-- Project 4 - Add your own project -->
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="images/gallery/portrait-2-placeholder.jpg" alt="Portrait Sessions Project" loading="lazy">
+                        <img src="images/placeholder.svg" alt="Portrait Sessions Project" loading="lazy">
                         <div class="project-overlay">
                             <h4>Portrait Sessions</h4>
                             <p>Professional headshots & portraits</p>
@@ -231,7 +238,7 @@
                 <h2 class="section-title">About Me</h2>
                 <div class="about-wrapper">
                     <div class="about-image">
-                        <img src="images/profile/profile-placeholder.jpg" alt="Profile picture" loading="lazy">
+                        <img src="images/placeholder.svg" alt="Profile picture" loading="lazy">
                     </div>
                     <div class="about-text">
                         <h3>Hello, I'm Michael, you can call me Kel!</h3>

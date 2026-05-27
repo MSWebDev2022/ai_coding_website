@@ -552,9 +552,128 @@ a:hover {
     transform: translateY(-2px);
 }
 
-/* Gallery Grid */
-.gallery-grid {
+.upload-drop-zone {
+    border: 2px dashed rgba(99, 102, 241, 0.6);
+    border-radius: 16px;
+    padding: var(--spacing-lg);
+    background-color: rgba(99, 102, 241, 0.05);
+    color: var(--text-light);
+    text-align: center;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.upload-drop-zone p {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.upload-drop-zone span {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: var(--font-size-sm);
+}
+
+.upload-drop-zone.highlight {
+    background-color: rgba(99, 102, 241, 0.18);
+    border-color: var(--accent-color);
+    transform: translateY(-1px);
+}
+
+.upload-preview {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.preview-item {
+    background-color: var(--secondary-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-item img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    display: block;
+}
+
+.preview-meta {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text-light);
+    text-align: center;
+}
+
+.preview-error {
+    padding: var(--spacing-md);
+    color: #ff9aa2;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    font-size: var(--font-size-sm);
+}
+
+.delete-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #111;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.delete-button:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-light);
+    transform: scale(1.05);
+}
+
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    font-size: var(--font-size-2xl);
+    padding: var(--spacing-sm);
+}
+
+.gallery-overlay-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.gallery-label {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-light);
+    font-size: var(--font-size-sm);
+}
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: var(--spacing-lg);
     position: relative;
